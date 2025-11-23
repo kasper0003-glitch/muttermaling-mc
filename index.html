@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Måling av hjulmuttere</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.5;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p.lead {
+      color: #cbd5f5;
+      max-width: 38rem;
+      font-size: 0.98rem;
+    }
+
+    .layout {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 880px) {
+      .layout {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+        align-items: flex-start;
+      }
+    }
+
+    /* Kort / paneler */
+
+    .card {
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent),
+                  rgba(15, 23, 42, 0.98);
+      padding: 1.25rem 1.3rem 1.4rem;
+    }
+
+    .card h2 {
+      margin-bottom: 0.4rem;
+    }
+
+    .small {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    /* Skjema */
+
+    form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.55rem;
+      border: 1px solid #4b5563;
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 1px solid #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    ::placeholder {
+      color: #6b7280;
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 540px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a5b4fc;
+    }
+
+    .mut-row-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .unit {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+    }
+
+    /* MC-illustrasjon */
+
+    .bike-diagram {
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1rem;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent),
+                  rgba(15, 23, 42, 0.98);
+    }
+
+    .bike-diagram-inner {
+      display: grid;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .bike-diagram-inner {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      }
+    }
+
+    .bike-image-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bike-image {
+      max-width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .wheel-labels {
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .wheel-box {
+      border-radius: 0.75rem;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      padding: 0.6rem 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .wheel-title {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .wheel-sides {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #cbd5f5;
+    }
+
+    /* Eksempelforklaring / bilder */
+
+    .examples {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .example-row {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .example-row {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      }
+    }
+
+    .example-card {
+      border-radius: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.55rem 0.55rem 0.75rem;
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .example-card img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .example-card p {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1.1rem 1.25rem 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">MUTTERMÅLING MC</div>
+      <div class="small">Fyll inn målene og send inn</div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h1>Registrer mutter-mål på motorsykkel</h1>
+      <p class="lead">
+        Her kan du legge inn hvilke mål du har på hjulmuttere foran og bak på motorsykkelen din.
+        Fyll inn **størrelse (nøkkelvidde i mm)** og **dybde (hvor langt ned mutteren sitter)**
+        på begge sider, så får jeg alt tilsendt på e-post.
+      </p>
+    </section>
+
+    <section class="layout" aria-label="Skjema og forklaring">
+      <!-- SKJEMA -->
+      <article class="card">
+        <h2>Skjema for innsendelse</h2>
+        <p class="small">
+          Felter merket med * er obligatoriske. Bruk mm (millimeter). Se bildene til høyre/nedenfor
+          for eksempel på hvordan du måler.
+        </p>
+
+        <!--
+          VIKTIG:
+          Bytt DIN.EPOST@DOMENE.NO til din egen e-postadresse.
+          mailto-løsningen åpner brukerens e-postprogram.
+          Hvis du senere vil bruke backend (PHP, Formspree osv.) kan du endre action.
+        -->
+        <form action="mailto:DIN.EPOST@DOMENE.NO" method="post" enctype="text/plain">
+          <div class="field-group">
+            <label for="bike-info">Motorsykkel (merke / modell / år)*</label>
+            <input id="bike-info" name="Motorsykkel" type="text" placeholder="Eks: Husqvarna FC 250 2023"
+                   required />
+          </div>
+
+          <div class="field-group">
+            <span class="section-title">Forhjul</span>
+            <span class="small">Mål mutterne på framakselen, venstre og høyre side.</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <p class="mut-row-label">Foran – venstre side</p>
+              <div class="field-group">
+                <label for="front-left-size">Størrelse (nøkkelvidde) <span class="unit">mm</span></label>
+                <input id="front-left-size" name="Foran venstre – størrelse (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 27.0" />
+              </div>
+              <div class="field-group">
+                <label for="front-left-depth">Dybde / avstand <span class="unit">mm</span></label>
+                <input id="front-left-depth" name="Foran venstre – dybde (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 121.7" />
+              </div>
+            </div>
+
+            <div>
+              <p class="mut-row-label">Foran – høyre side</p>
+              <div class="field-group">
+                <label for="front-right-size">Størrelse (nøkkelvidde) <span class="unit">mm</span></label>
+                <input id="front-right-size" name="Foran høyre – størrelse (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 27.0" />
+              </div>
+              <div class="field-group">
+                <label for="front-right-depth">Dybde / avstand <span class="unit">mm</span></label>
+                <input id="front-right-depth" name="Foran høyre – dybde (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 140.8" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="section-title">Bakhjul</span>
+            <span class="small">Mål mutterne på bakakselen, venstre og høyre side.</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <p class="mut-row-label">Bak – venstre side</p>
+              <div class="field-group">
+                <label for="rear-left-size">Størrelse (nøkkelvidde) <span class="unit">mm</span></label>
+                <input id="rear-left-size" name="Bak venstre – størrelse (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 30.0" />
+              </div>
+              <div class="field-group">
+                <label for="rear-left-depth">Dybde / avstand <span class="unit">mm</span></label>
+                <input id="rear-left-depth" name="Bak venstre – dybde (mm)" type="number"
+                       step="0.01" min="0" placeholder="F.eks. 40.0" />
+              </div>
+            </div>
+
+            <div>
+              <p class="mut-row-label">Bak – høyre side</p>
+              <div class="field-group">
+                <label for="rear-right-size">Størrelse (nøkkelvidde) <span class="unit">mm</span></label>
+                <input id="rear-right-size" name="Bak høyre – størrelse (mm)" type="number"
+                       step="0.01" min="0" placeholder="Eks: 27.0" />
+              </div>
+              <div class="field-group">
+                <label for="rear-right-depth">Dybde / avstand <span class="unit">mm</span></label>
+                <input id="rear-right-depth" name="Bak høyre – dybde (mm)" type="number"
+                       step="0.01" min="0" placeholder="F.eks. 35.0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="extra">Kommentar (valgfritt)</label>
+            <textarea id="extra" name="Kommentar" rows="3"
+                      placeholder="F.eks. ettermarkedsfelger, spacere, annet som er greit at jeg vet om..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="name">Navn*</label>
+            <input id="name" name="Navn" type="text" placeholder="Ditt navn" required />
+          </div>
+
+          <div class="field-group">
+            <label for="email">Din e-post (slik at jeg kan svare deg)*</label>
+            <input id="email" name="Avsenders e-post" type="email"
+                   placeholder="deg@example.com" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Send inn målinger
+          </button>
+
+          <p class="small">
+            Når du trykker «Send inn» åpnes e-postprogrammet ditt med alle feltene ferdig utfylt.
+            Bare trykk «Send» der.
+          </p>
+        </form>
+      </article>
+
+      <!-- ILLUSTRASJON + EKSEMPLER -->
+      <article class="bike-diagram">
+        <h2>Hvor du skal skrive inn hva</h2>
+        <p class="small">
+          Se motorsykkelen ovenfra: foran er øverst, bak er nederst. Ved hvert hjul er det
+          venstre og høyre side, og du skriver inn både <strong>størrelse</strong> og
+          <strong>dybde</strong> for hver av dem.
+        </p>
+
+        <div class="bike-diagram-inner">
+          <div class="bike-image-wrapper">
+            <!--
+              BYTT BILDET HER:
+              Legg et bilde av sykkelen din/her en enkel tegning ovenfra i samme mappe som index.html,
+              f.eks. "mc-ovenfra.png", og oppdater src nedenfor.
+            -->
+            <img src="mc-ovenfra.png" alt="Illustrasjon av motorsykkel sett ovenfra"
+                 class="bike-image" />
+          </div>
+
+          <div class="wheel-labels">
+            <div class="wheel-box">
+              <div class="wheel-title">Forhjul</div>
+              <div class="wheel-sides">
+                <span>Venstre side: <strong>Foran venstre</strong></span>
+                <span>Høyre side: <strong>Foran høyre</strong></span>
+              </div>
+            </div>
+
+            <div class="wheel-box">
+              <div class="wheel-title">Bakhjul</div>
+              <div class="wheel-sides">
+                <span>Venstre side: <strong>Bak venstre</strong></span>
+                <span>Høyre side: <strong>Bak høyre</strong></span>
+              </div>
+            </div>
+
+            <p class="small">
+              Dybde-målet er avstanden fra en fast referanse (f.eks. forklegga eller svingarmen)
+              og bort til mutteren, slik du viser på bildene med skyvelæret.
+            </p>
+          </div>
+        </div>
+
+        <div class="examples">
+          <h3 class="section-title">Eksempel på hvordan du måler</h3>
+
+          <!-- BYTT BILDEFILENE TIL DINE EGNE (de du la ved til meg) -->
+          <div class="example-row">
+            <div class="example-card">
+              <img src="foran-dybde-venstre.jpg" alt="Måling av dybde foran på venstre side" />
+              <p>Eksempel: måling av <strong>dybde foran – venstre side</strong>. Skyvelæret står
+                mellom forklegget og mutteren.</p>
+            </div>
+            <div class="example-card">
+              <img src="foran-dybde-hoyre.jpg" alt="Måling av dybde foran på høyre side" />
+              <p>Eksempel: måling av <strong>dybde foran – høyre side</strong>.</p>
+            </div>
+          </div>
+
+          <div class="example-row">
+            <div class="example-card">
+              <img src="bak-storrelse-venstre.jpg" alt="Måling av mutterstørrelse bak – venstre" />
+              <p>Eksempel: måling av <strong>størrelsen på mutteren</strong> bak, ved å måle
+                nøkkelvidden (f.eks. 30&nbsp;mm).</p>
+            </div>
+            <div class="example-card">
+              <img src="foran-storrelse-hoyre.jpg" alt="Måling av mutterstørrelse foran – høyre" />
+              <p>Eksempel: måling av <strong>størrelsen på mutteren foran</strong> (f.eks. 27&nbsp;mm).</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Muttermåling MC – siden kan fritt tilpasses videre.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
